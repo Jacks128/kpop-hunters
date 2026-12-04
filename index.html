@@ -391,7 +391,6 @@ const CONFIG = {
   lastName: "",
   // Sábado 12 de diciembre, 2:00 pm (hora Guatemala -06:00)
   start: "2026-12-12T14:00:00-06:00",
-  end:   "2026-12-12T18:00:00-06:00",
   timeZone: "America/Guatemala",
   venueName: "Salón Social Fuentes del Valle Norte",
   venueAddress: "Zona 18, Ciudad de Guatemala",
@@ -443,12 +442,12 @@ const GIFTS = [
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const startDate = new Date(CONFIG.start), endDate = new Date(CONFIG.end);
+const startDate = new Date(CONFIG.start);
 const fmtLong = startDate.toLocaleDateString("es", { weekday:"long", day:"numeric", month:"long", year:"numeric", timeZone:CONFIG.timeZone });
 const fmtT = d => d.toLocaleTimeString("es", { hour:"numeric", minute:"2-digit", hour12:true, timeZone:CONFIG.timeZone }).replace(/\s?a\.?\s?m\.?/i," am").replace(/\s?p\.?\s?m\.?/i," pm");
 const FULL = `${CONFIG.firstName} ${CONFIG.lastName}`.trim();
 document.title = `${FULL} · 6 años`;
-const CFG = { firstName: CONFIG.firstName, lastName: CONFIG.lastName, dateLong: fmtLong, time: `${fmtT(startDate)} – ${fmtT(endDate)}`, venueName: CONFIG.venueName, venueAddress: CONFIG.venueAddress };
+const CFG = { firstName: CONFIG.firstName, lastName: CONFIG.lastName, dateLong: fmtLong, time: `Desde las ${fmtT(startDate)}`, venueName: CONFIG.venueName, venueAddress: CONFIG.venueAddress };
 $$("[data-cfg]").forEach(el => el.textContent = CFG[el.dataset.cfg] ?? "");
 
 
@@ -583,7 +582,7 @@ $("#gmaps").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIC
 $("#waze").href = `https://waze.com/ul?q=${encodeURIComponent(CONFIG.mapsQuery)}&navigate=yes`;
 const ics = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
 $("#cal").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(
-`BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:${ics(startDate)}\nDTEND:${ics(endDate)}\nSUMMARY:Cumple de ${FULL} 🎤\nLOCATION:${CONFIG.venueName}, ${CONFIG.venueAddress}\nEND:VEVENT\nEND:VCALENDAR`);
+`BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:${ics(startDate)}\nSUMMARY:Cumple de ${FULL} 🎤\nLOCATION:${CONFIG.venueName}, ${CONFIG.venueAddress}\nEND:VEVENT\nEND:VCALENDAR`);
 
 /* animaciones al hacer scroll + botón flotante */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
